@@ -1,0 +1,63 @@
+ XIRR Engine in fintech
+
+
+ /**
+ * Professional XIRR Engine
+ * Solves: sum(CashFlow_i / (1 + rate)^((Date_i - Date_0) / 365)) = 0
+ */
+
+export const calculateXIRR = (payments: number[], dates: Date[]): number => {
+    if (payments.length !== dates.length) {
+        throw new Error("Payments and dates must have the same length");
+    }
+
+    // The Newton-Raphson Method
+    const xirrNewtonGraphson = (rate: number) => {
+        let result = 0;
+        for (let i = 0; i < payments.length; i++) {
+            const daysDiff = (dates[i].getTime() - dates[0].getTime()) / (1000 * 60 * 60 * 24);
+            result += payments[i] / Math.pow(1 + rate, daysDiff / 365);
+        }
+        return result;
+    };
+
+    const derivative = (rate: number) => {
+        let result = 0;
+        for (let i = 0; i < payments.length; i++) {
+            const daysDiff = (dates[i].getTime() - dates[0].getTime()) / (1000 * 60 * 60 * 24);
+            const fraction = daysDiff / 365;
+            result -= fraction * payments[i] * Math.pow(1 + rate, -fraction - 1);
+        }
+        return result;
+    };
+
+    let rate = 0.1; // Initial guess (10%)
+    const iterations = 20;
+    const epsilon = 0.0001;
+
+    for (let i = 0; i < iterations; i++) {
+        const f = xirrNewtonGraphson(rate);
+        const df = derivative(rate);
+        const newRate = rate - f / df;
+        
+        if (Math.abs(newRate - rate) < epsilon) {
+            return newRate * 100; // Return as percentage
+        }
+        rate = newRate;
+    }
+
+    return rate * 100;
+};
+
+// --- Example Usage for your Micro-Goal App ---
+// User invests ₹500 every month for 3 months, and the final value is ₹1550
+const amounts = [-500, -500, -500, 1550]; // Outflows are negative, Final Value positive
+const dates = [
+    new Date('2025-01-01'),
+    new Date('2025-02-01'),
+    new Date('2025-03-01'),
+    new Date('2025-04-01') // Today's date (valuation date)
+];
+
+console.log(`Your Actual SIP Return (XIRR): ${calculateXIRR(amounts, dates).toFixed(2)}%`);
+

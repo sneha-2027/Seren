@@ -1,0 +1,51 @@
+{
+    "Liquid Mutual Funds": [
+        {"name": "ICICI Prudential Liquid Fund", "returns": 6.5, "tenure": "1 day to 3 months", "min_investment": "₹100", "documents": "PAN, Aadhaar, KYC", "how_to_invest": "Through AMC website or broker", "why_safe": "Invests in short-term debt with high liquidity"},
+        {"name": "Nippon India Liquid Fund", "returns": 6.4, "tenure": "1 day to 3 months", "min_investment": "₹100", "documents": "PAN, Aadhaar, KYC", "how_to_invest": "Nippon India portal / app", "why_safe": "AAA-rated instruments, regulated by SEBI"},
+        {"name": "Axis Liquid Fund", "returns": 6.35, "tenure": "1 day to 3 months", "min_investment": "₹500", "documents": "PAN, Aadhaar", "how_to_invest": "Axis AMC site", "why_safe": "Invests in safe, liquid instruments"},
+        {"name": "HDFC Liquid Fund", "returns": 6.4, "tenure": "1 day to 3 months", "min_investment": "₹100", "documents": "KYC, PAN", "how_to_invest": "HDFC AMC or app", "why_safe": "Backed by strong AMC, low risk instruments"},
+        {"name": "SBI Liquid Fund", "returns": 6.2, "tenure": "1 day to 3 months", "min_investment": "₹500", "documents": "PAN, Aadhaar", "how_to_invest": "SBI Mutual Fund app", "why_safe": "High credit quality portfolio"},
+        {"name": "Aditya Birla Sun Life Liquid Fund", "returns": 6.3, "tenure": "1 day to 3 months", "min_investment": "₹100", "documents": "KYC, PAN", "how_to_invest": "Birla AMC", "why_safe": "Low duration, high liquidity"},
+        {"name": "Kotak Liquid Fund", "returns": 6.25, "tenure": "1 day to 3 months", "min_investment": "₹100", "documents": "KYC", "how_to_invest": "Kotak AMC", "why_safe": "Stable short-term returns"},
+        {"name": "UTI Liquid Cash Plan", "returns": 6.2, "tenure": "1 day to 3 months", "min_investment": "₹500", "documents": "PAN, Aadhaar", "how_to_invest": "UTI site or broker", "why_safe": "Conservative investment policy"}
+    ],
+    "Ultra Short-Term Debt Funds": [
+        {"name": "ICICI Prudential Ultra Short Term Fund", "returns": 7.1, "tenure": "3–12 months", "min_investment": "₹500", "documents": "PAN, KYC", "how_to_invest": "AMC / app", "why_safe": "Low duration, high-quality debt instruments"},
+        {"name": "HDFC Ultra Short Term Fund", "returns": 6.9, "tenure": "3–12 months", "min_investment": "₹100", "documents": "KYC", "how_to_invest": "HDFC AMC", "why_safe": "AAA rated debt only"},
+        {"name": "Axis Ultra Short Term Fund", "returns": 6.8, "tenure": "3–12 months", "min_investment": "₹100", "documents": "PAN, Aadhaar", "how_to_invest": "Axis AMC", "why_safe": "Low risk, short-term bonds"},
+        {"name": "Kotak Ultra Short Term Fund", "returns": 6.85, "tenure": "3–12 months", "min_investment": "₹500", "documents": "KYC", "how_to_invest": "Kotak AMC", "why_safe": "Very short maturity instruments"},
+        {"name": "Aditya Birla Sun Life Ultra ST Fund", "returns": 7.0, "tenure": "3–12 months", "min_investment": "₹100", "documents": "PAN, KYC", "how_to_invest": "Birla AMC", "why_safe": "Backed by top credit-rated issuers"},
+        {"name": "SBI Magnum Ultra Short Duration Fund", "returns": 6.7, "tenure": "3–12 months", "min_investment": "₹500", "documents": "KYC", "how_to_invest": "SBI Mutual Fund", "why_safe": "Top PSU/AAA holdings"},
+        {"name": "Bandhan Ultra Short Term Fund", "returns": 6.8, "tenure": "3–12 months", "min_investment": "₹500", "documents": "PAN, Aadhaar", "how_to_invest": "Bandhan AMC", "why_safe": "Regulated by SEBI"}
+    ],
+    "Short-Term Debt Mutual Funds": [
+        {"name": "HDFC Short Term Debt Fund", "returns": 7.2, "tenure": "1–3 years", "min_investment": "₹100", "documents": "KYC", "how_to_invest": "AMC site", "why_safe": "Diversified short-term corporate debt"},
+        {"name": "ICICI Prudential Short Term Fund", "returns": 7.15, "tenure": "1–3 years", "min_investment": "₹500", "documents": "PAN", "how_to_invest": "ICICI AMC", "why_safe": "Moderate risk, stable income"},
+        {"name": "Axis Short Term Fund", "returns": 7.1, "tenure": "1–3 years", "min_investment": "₹100", "documents": "PAN, Aadhaar", "how_to_invest": "Axis AMC", "why_safe": "Good track record"},
+        {"name": "Bandhan Short Term Debt Fund", "returns": 7.0, "tenure": "1–3 years", "min_investment": "₹100", "documents": "KYC", "how_to_invest": "Bandhan AMC", "why_safe": "Quality debt holdings"},
+        {"name": "Nippon India Short Term Fund", "returns": 7.1, "tenure": "1–3 years", "min_investment": "₹100", "documents": "PAN", "how_to_invest": "Nippon portal", "why_safe": "AAA debt only"},
+        {"name": "Kotak Bond Short Term Fund", "returns": 7.05, "tenure": "1–3 years", "min_investment": "₹500", "documents": "KYC", "how_to_invest": "Kotak AMC", "why_safe": "Good past performance"}
+    ],
+    "Top Public Sector Bank RDs": [
+        {"name": "SBI Recurring Deposit", "returns": 6.5, "tenure": "6 months – 10 years", "min_investment": "₹100", "documents": "PAN, Aadhaar", "how_to_invest": "SBI Branch or NetBanking", "why_safe": "Backed by largest PSU bank"},
+        {"name": "Bank of Boroda RD", "returns": 6.4, "tenure": "6 months – 10 years", "min_investment": "₹100", "documents": "ID, Address Proof", "how_to_invest": "BOB NetBanking", "why_safe": "Government backed"},
+        {"name": "PNB RD", "returns": 6.5, "tenure": "6 months – 10 years", "min_investment": "₹100", "documents": "KYC", "how_to_invest": "PNB Online", "why_safe": "Safe PSU bank"},
+        {"name": "Union Bank RD", "returns": 6.5, "tenure": "6 months – 10 years", "min_investment": "₹100", "documents": "PAN, Aadhaar", "how_to_invest": "Union Bank branch", "why_safe": "Reliable and safe"}
+    ],
+    "Top Private Bank RDs": [
+        {"name": "HDFC RD", "returns": 7.0, "tenure": "6 months – 10 years", "min_investment": "₹1000", "documents": "PAN, Aadhaar", "how_to_invest": "HDFC NetBanking", "why_safe": "High credit rating"},
+        {"name": "ICICI RD", "returns": 6.95, "tenure": "6 months – 10 years", "min_investment": "₹500", "documents": "KYC", "how_to_invest": "ICICI iMobile", "why_safe": "Trusted private lender"},
+        {"name": "Axis RD", "returns": 6.85, "tenure": "6 months – 10 years", "min_investment": "₹500", "documents": "PAN, Aadhaar", "how_to_invest": "Axis Bank app", "why_safe": "Good returns and reliable"}
+    ],
+    "Top Fixed Deposit Schemes": [
+        {"name": "India Post Time Deposit (Post Office FD)", "returns": 6.9, "tenure": "1 to 5 years", "min_investment": "₹1000", "documents": "Aadhaar, PAN, PO savings account", "how_to_invest": "Visit local post office", "why_safe": "Backed by Government of India"},
+        {"name": "SBI Fixed Deposit", "returns": 6.5, "tenure": "7 days to 10 years", "min_investment": "₹1000", "documents": "PAN, Aadhaar", "how_to_invest": "SBI NetBanking", "why_safe": "Trusted PSU Bank"},
+        {"name": "HDFC Bank FD", "returns": 6.8, "tenure": "1 to 5 years", "min_investment": "₹5000", "documents": "PAN", "how_to_invest": "HDFC Bank app", "why_safe": "Private bank option"},
+        {"name": "ICICI Bank FD", "returns": 6.9, "tenure": "1 to 5 years", "min_investment": "₹10000", "documents": "KYC", "how_to_invest": "ICICI app", "why_safe": "Stable private option"},
+        {"name": "Axis Bank FD", "returns": 6.85, "tenure": "1 to 5 years", "min_investment": "₹10000", "documents": "PAN, Aadhaar", "how_to_invest": "Axis NetBanking", "why_safe": "Good interest with safety"},
+        {"name": "IDFC First Bank FD", "returns": 7.0, "tenure": "1 to 5 years", "min_investment": "₹1000", "documents": "KYC", "how_to_invest": "IDFC NetBanking", "why_safe": "Safe private option"}
+    ],
+    "Post Office RD": [
+        {"name": "Post Office Recurring Deposit (PORD)", "returns": 6.7, "tenure": "5 years", "min_investment": "₹100", "documents": "Aadhaar, PAN", "how_to_invest": "Post Office", "why_safe": "Govt of India backed"}
+    ]
+}

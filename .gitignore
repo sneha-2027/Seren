@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# C extensions
+*.so
+
+# Virtual environment
+myenv/
+venv/
+ENV/
+env/
+.venv/
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+tempCodeRunnerFile.py
+
+# Database and state files
+*.db
+*.sqlite
+*.sqlite3
+user_data.json.corrupt
+user_data.json.corrupt.bak
+
+# Logs
+*.log

@@ -1,0 +1,15 @@
+Investment Scheme Database (January 2026)
+
+
+Asset Class / Category	Scheme Examples	Returns (p.a.)	Min. Investment	Tenure	How to Invest / Docs
+Liquid Mutual Funds	ICICI, Nippon, Axis, HDFC, SBI, Kotak, ABSL	6.8%−7.5%	₹500 (SIP) / ₹5,000 (Lumpsum)	1 day - 3 months	MF Apps / AMC Sites; PAN, Aadhaar (e-KYC)
+Overnight Funds (New!)	HDFC, SBI, Axis, ICICI	6.5%−6.8%	₹500	1 day	MF Apps; PAN, Aadhaar
+Ultra Short Debt	ICICI, HDFC, Axis, Kotak, ABSL, SBI, Bandhan	7.2%−7.8%	₹1,000	3 - 6 months	MF Apps; PAN, Aadhaar
+Short Term Debt	HDFC, ICICI, Axis, Bandhan, Nippon, Kotak Bond	7.4%−8.1%	₹1,000	1 - 3 years	MF Apps; PAN, Aadhaar
+Public Sector Bank RD	SBI, Bank of Baroda, PNB, Union Bank	6.5%−7.0%	₹100	6 months - 10 years	Netbanking/Mobile App; No docs if existing user
+Private Bank RD	HDFC, ICICI, Axis	7.0%−7.3%	₹500	6 months - 10 years	Netbanking/Mobile App; No docs if existing user
+Small Finance Bank FD	IDFC First, Equitas, AU, Utkarsh	7.5%−8.2%	₹1,000 (Digital)	7 days - 10 years	Bank App; PAN, Aadhaar
+Post Office RD	India Post	6.7%	₹100	5 years (Fixed)	PO Branch / IPPB App; PAN, Aadhaar, Photos
+Post Office FD	1, 2, 3, 5 Year Time Deposits	6.9%−7.5%	₹1,000	1, 2, 3, or 5 years	PO Branch / IPPB App; PAN, Aadhaar, Photos
+
+

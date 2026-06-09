@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+
+  <script>
+  (function () {
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-bs-theme", "dark");
+      document.addEventListener("DOMContentLoaded", function () {
+        document.body.classList.add("dark-mode");
+      });
+    }
+  })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seren — Your Investment Plan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-image: url('https://www.transparenttextures.com/patterns/gplay.png');
+      background-color: #f9f9f9;
+      background-repeat: repeat;
+    }
+    body.dark-mode {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+    .dark-mode .card,
+    .dark-mode .form-select,
+    .dark-mode .form-control,
+    .dark-mode .accordion-button {
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+    }
+    .dark-mode .accordion-button::after {
+      filter: invert(1);
+    }
+    .dark-mode .alert {
+      background-color: #2c2c2c;
+      color: #fff;
+    }
+    .highlight-card {
+      border: 2px solid gold;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      background-color: #f8f9fa;
+      padding: 0.5rem;
+    }
+    .dark-mode .sticky-bar {
+      background-color: #1e1e1e;
+    }
+    .fade-card {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .fade-card:hover {
+      transform: scale(1.02);
+      opacity: 0.95;
+    }
+    .accordion-collapse {
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      overflow: hidden;
+    }
+    .compare-toggle {
+      cursor: pointer;
+    }
+    .card-header .form-check {
+       margin: 0;
+    }
+    .card-header .form-check-input {
+      background-color: rgba(255, 255, 255, 0.4);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+    .card-header .form-check-input:checked {
+      background-color: #f4c430; /* soft gold */
+      border-color: #f4c430;
+    }
+    .compare-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 10px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      z-index: 999;
+
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+    }
+    .compare-bar.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .compare-toggle-wrapper {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .dark-mode .compare-bar {
+      background: rgba(26, 26, 26, 0.96);
+    }
+    .seren-toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 9999;
+    }
+    .seren-toast.show {
+      opacity: 1;
+    }
+    .seren-insight {
+      font-size: 13px;
+      margin-top: 6px;
+      padding-left: 16px;
+    }
+    .seren-insight li {
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 576px) {
+      .compare-bar {
+        width: calc(100% - 24px);
+        left: 12px;
+        transform: translateY(20px);
+        border-radius: 14px;
+      }
+      .compare-bar.visible {
+        transform: translateY(0);
+      }
+      .compare-bar-content {
+        justify-content: space-between;
+      }
+    }
+
+    .suggestion-card.selected,
+    .top-pick-card.selected {
+      outline: 2px solid rgba(255, 193, 7, 0.6);
+      outline-offset: -2px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 248, 225, 0.4),
+        transparent
+      );
+    }
+    .dark-mode .suggestion-card.selected,
+    .dark-mode .top-pick-card.selected {
+      background: rgba(255, 193, 7, 0.08);
+    }
+    .risk-label {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: #666;
+    }
+    .seren-verdict {
+      background: linear-gradient(
+        to right,
+       rgba(255, 215, 0, 0.08),
+       rgba(255, 215, 0, 0.02)
+      );
+      border-left: 3px solid #f4c430;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    /* =========================
+    Seren Risk Layer
+    ========================= */
+    .risk-container {
+      margin-bottom: 12px;
+    }
+    .risk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .risk-title {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+    .risk-chip {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    /* Risk Colors */
+    .risk-low {
+      background: rgba(40, 167, 69, 0.12);
+      color: #28a745;
+    }
+    .risk-medium {
+      background: rgba(255, 193, 7, 0.15);
+      color: #d39e00;
+    }
+    .risk-high {
+      background: rgba(220, 53, 69, 0.12);
+      color: #dc3545;
+    }
+
+    /* Risk Bar */
+    .risk-bar {
+      height: 6px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .dark-mode .risk-bar {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .risk-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    /* Fill Colors */
+    .risk-fill.low {
+      background: #28a745;
+    }
+    .risk-fill.medium {
+      background: #ffc107;
+    }
+    .risk-fill.high {
+      background: #dc3545;
+    }
+    .dark-mode .seren-verdict {
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    /* =========================
+    Winner Highlight System
+  ========================= */
+  .winner-cell {
+    background: rgba(40, 167, 69, 0.08);
+    position: relative;
+    font-weight: 600;
+  }
+  .dark-mode .winner-cell {
+    background: rgba(40, 167, 69, 0.15);
+  }
+  .winner-badge {
+    font-size: 10px;
+    margin-top: 2px;
+    color: #28a745;
+    font-weight: 500;
+  }
+
+  </style>
+</head>
+
+<body>
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-3">📊 Seren’s Recommendations</h3>
+    <button class="btn btn-sm btn-outline-secondary" onclick="toggleTheme()">🌙 / ☀️</button>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>🎯 Goal:</strong> {{ goal_type }}<br>
+    <strong>💰 Amount:</strong> ₹{{ goal_amount }}<br>
+    <strong>💸 Monthly Investment:</strong> ₹{{ monthly_investable }}<br>
+    <strong>⏳ Time Horizon:</strong> {{ time_horizon }} months
+  </div>
+
+  {% if user_preference %}
+  <div class="alert alert-success py-2">
+    🤖 Personalized for your preference:
+    <strong>{{ user_preference.preferred_cluster }}</strong>
+  </div>
+  {% endif %}
+
+  {% if warning %}
+    <div class="alert alert-warning">⚠️ {{ warning }}</div>
+  {% endif %}
+
+  {% if drift %}
+  <div class="alert alert-secondary py-2">
+    🧠 <strong>Seren Insight:</strong>
+
+    {% if drift.risk_shift == "increasing" %}
+      You're exploring higher-risk options lately.
+    {% elif drift.risk_shift == "decreasing" %}
+      You're leaning towards safer investments recently.
+    {% endif %}
+
+    {% if drift.return_shift == "increasing" %}
+      Also showing interest in higher returns.
+    {% elif drift.return_shift == "decreasing" %}
+      Preferring more stable returns.
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- ========================= -->
+  <!-- ⭐ SEREN'S TOP PICKS -->
+  <!-- ========================= -->
+
+  {% if top_picks %}
+
+  <h3 class="mt-3 mb-3">⭐ Seren’s Top Picks</h3>
+
+  <div class="row">
+    {% for suggestion in top_picks %}
+
+    <div class="col-md-6 fade-card">
+      <div class="card mb-4 top-pick-card fade-card"
+          data-name="{{ suggestion.name }}"
+          data-category="{{ suggestion.category }}"
+          data-returns="{{ suggestion.returns }}"
+          data-risk="{{ suggestion.display_risk }}"
+          data-safety="{{ suggestion.capital_safety }}"
+          data-liquidity="{{ suggestion.liquidity_score }}"
+          data-tenure="{{ suggestion.tenure }}"
+          data-min="{{ suggestion.min_investment }}"
+          data-projected="{{ suggestion.projected_savings }}"
+          data-gain="{{ suggestion.gain }}">
+
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="mb-0">
+              {{ suggestion.name }}
+              <span class="badge bg-warning text-dark ms-2">
+                {{ suggestion.pick_badge }}
+              </span>
+            </h5>
+          </div>
+
+          <label class="compare-toggle-wrapper">
+            <input
+              type="checkbox"
+              class="compare-toggle"
+              data-product-id="{{ suggestion.name }}-{{ suggestion.category }}"
+              data-name="{{ suggestion.name }}"
+              data-category="{{ suggestion.category }}"
+              data-returns="{{ suggestion.returns }}"
+              data-risk="{{ suggestion.display_risk }}"
+            >
+            <span class="compare-label">Compare</span>
+          </label>
+        </div>
+
+        <div class="card-body">
+
+          <!-- ⭐ Seren Verdict -->
+          <div class="seren-verdict">
+            <strong>⭐ Seren says:</strong> {{ suggestion.verdict or "No insight available" }}
+          </div>
+
+          <!-- ⚖️ Risk Layer -->
+          <div class="risk-container">
+
+            <div class="risk-header">
+              <span class="risk-title">Risk Level</span>
+
+              <span class="risk-chip
+                {% if suggestion.display_risk <= 3 %}
+                  risk-low
+                {% elif suggestion.display_risk <= 6 %}
+                  risk-medium
+                {% else %}
+                  risk-high
+                {% endif %}
+              ">
+                {% if suggestion.display_risk <= 3 %}
+                  Low Risk
+                {% elif suggestion.display_risk <= 6 %}
+                  Moderate Risk
+                {% else %}
+                  High Risk
+                {% endif %}
+              </span>
+            </div>
+
+            <div class="risk-bar">
+              <div class="risk-fill
+                {% if suggestion.display_risk <= 3 %}
+                  low
+                {% elif suggestion.display_risk <= 6 %}
+                  medium
+                {% else %}
+                  high
+                {% endif %}
+              "
+              style="width: {{ suggestion.display_risk * 10 }}%;">
+              </div>
+            </div>
+
+          </div>
+
+          <p><strong>📈 Returns:</strong> {{ suggestion.returns }}% p.a.</p>
+          <p><strong>🔒 Safety:</strong> {{ suggestion.capital_safety }}/100</p>
+          <p><strong>⏳ Lock-in:</strong> {{ suggestion.tenure }}</p>
+
+          <div class="seren-why mt-2">
+            <p class="text-muted mb-1"><strong>Why Seren picked this</strong></p>
+            <ul>
+              {% for point in suggestion.differentiators %}
+                <li>✓ {{ point }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div> 
+    {% endfor %}
+  </div>
+  <hr>
+
+  <div class="text-center mb-4">
+    <button id="toggleMarket" class="btn btn-outline-primary">
+    View Full Market ({{ market|length }} options)
+    </button>
+  </div>
+
+  <div class="sticky-bar d-flex flex-wrap justify-content-between align-items-center mb-3 border-bottom gap-2">
+
+    <div>
+      <label for="sortSelect">Sort By:</label>
+      <select id="sortSelect" class="form-select d-inline-block" style="max-width: 200px;">
+        <option value="returns">📈 Returns</option>
+        <option value="gain">💹 Gain</option>
+        <option value="projected_savings">📊 Projected Savings</option>
+        <option value="name">🔤 Name (A-Z)</option>
+      </select>
+    </div>
+    <div>
+      <label class="me-2">Filter:</label>
+      <input type="checkbox" class="form-check-input filter-check" value="FD" checked> FDs
+      <input type="checkbox" class="form-check-input filter-check" value="RD" checked> RDs
+      <input type="checkbox" class="form-check-input filter-check" value="Bond" checked> Bonds
+      <input type="checkbox" class="form-check-input filter-check" value="Fund" checked> MFs
+    </div>
+  </div>
+
+  <div id="fullMarket" style="display:none;">
+    <div class="accordion" id="productAccordion">
+      {% for group in ['FD', 'RD', 'Bond', 'Fund'] %}
+        {% set group_items = market | selectattr('category', 'equalto', group) | list %}
+        {% if group_items %}
+        <div class="accordion-item section-wrapper" data-group="{{ group }}">
+          <h2 class="accordion-header" id="heading-{{ group }}">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ group }}" aria-expanded="false" aria-controls="collapse-{{ group }}">
+              {% if group == 'FD' %}🏦 FDs
+              {% elif group == 'RD' %}📆 RDs
+              {% elif group == 'Bond' %}📜 Bonds
+              {% else %}📈 MFs{% endif %}
+            </button>
+          </h2>
+          <div id="collapse-{{ group }}" class="accordion-collapse collapse" data-bs-parent="#productAccordion">
+            <div class="accordion-body">
+              <div class="row suggestion-group" id="group-container-{{ group }}">
+                {% for suggestion in group_items %}
+                  <div class="col-md-6 suggestion-card fade-card" data-group="{{ group }}"
+                      data-name="{{ suggestion.name }}"
+                      data-category="{{ suggestion.category }}"
+                      data-returns="{{ suggestion.returns }}" 
+                      data-risk="{{ suggestion.display_risk }}"
+                      data-safety="{{ suggestion.capital_safety }}"
+                      data-liquidity="{{ suggestion.liquidity_score }}"
+                      data-tenure="{{ suggestion.tenure }}"
+                      data-min="{{ suggestion.min_investment }}"
+                      data-projected="{{ suggestion.projected_savings }}" 
+                      data-gain="{{ suggestion.gain }}">
+                    <div class="card mb-4 {% if suggestion == highlight %}highlight-card{% endif %}">
+                      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-start">
+                        <div>
+                          <strong>{{ suggestion.name }}</strong><br>
+                          <small>
+                            {% if group == 'FD' %}🏦 Fixed Deposit
+                            {% elif group == 'RD' %}📆 Recurring Deposit
+                            {% elif group == 'Bond' %}📜 Bond
+                            {% else %}📈 Mutual Fund{% endif %}
+                            — {{ suggestion.product_type }}
+                          </small>
+                        </div>
+                        <!-- RIGHT: Compare Toggle (NEW) -->
+                        <label class="compare-toggle-wrapper">
+                          <input
+                            type="checkbox"
+                            class="compare-toggle"
+                            data-product-id="{{ suggestion.name }}-{{ suggestion.category }}"
+                            data-name="{{ suggestion.name }}"
+                            data-category="{{ suggestion.category }}"
+                            data-returns="{{ suggestion.returns }}"
+                            data-risk="{{ suggestion.display_risk }}"
+                          >
+                          <span class="compare-label">Compare</span>
+                        </label>
+                      </div>
+                      <div class="card-body">
+
+                        <!-- ⚖️ Risk Layer -->
+                        <div class="risk-container">
+                          <div class="risk-header">    
+                            <span class="risk-title">Risk Level</span>
+
+                            <span class="risk-chip
+                              {% if suggestion.display_risk <= 3 %}
+                                risk-low
+                              {% elif suggestion.display_risk <= 6 %}
+                                risk-medium
+                              {% else %}
+                                risk-high
+                              {% endif %}    
+                            ">
+                              {% if suggestion.display_risk <= 3 %}
+                                Low Risk
+                              {% elif suggestion.display_risk <= 6 %}
+                                Moderate Risk
+                              {% else %}
+                                High Risk   
+                              {% endif %}                          
+                            </span>
+                          </div>
+  
+                          <div class="risk-bar">
+                            <div class="risk-fill
+                              {% if suggestion.display_risk <= 3 %}
+                                low
+                              {% elif suggestion.display_risk <= 6 %}
+                                medium
+                              {% else %}
+                                high
+                              {% endif %}
+                            "
+                            style="width: {{ suggestion.display_risk * 10 }}%;">                        
+                            </div>
+                          </div>
+
+                        </div>
+
+                        <!-- CORE INFO (Always Visible) -->
+                        <p><strong>📈 Returns:</strong> {{ suggestion.returns }}% p.a.</p>
+                        <p><strong>🔒 Capital Safety:</strong> {{ suggestion.capital_safety }}/100</p>
+                        <p><strong>⏳ Lock-in:</strong> {{ suggestion.tenure }}</p>
+                        <p><strong>💵 Min Investment:</strong> {{ suggestion.min_investment }}</p>
+                        
+
+                        <button class="btn btn-sm btn-outline-primary mt-2 view-details-btn"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#details-{{ group }}-{{ loop.index }}">
+                        👉 View Details
+                        </button>
+
+                        <!-- HIDDEN DETAILS -->
+                        <div class="collapse mt-3" id="details-{{ group }}-{{ loop.index }}">
+                          <p><strong>📃 Documents:</strong> {{ suggestion.documents }}</p>
+                          <p><strong>🌐 How to Invest:</strong> {{ suggestion.how_to_invest }}</p>
+                          <!-- volatility removed -->
+
+                          <p>
+                            <strong title="Overall investment risk combining volatility, safety, and market exposure">
+                              ⚖️ Risk Level:
+                            </strong> 
+                            {{ suggestion.display_risk }}/10
+                          </p>
+
+                          <small class="risk-label">
+                            {% if suggestion.display_risk <= 3 %}
+                              🟢 Low Risk
+                            {% elif suggestion.display_risk <= 6 %}
+                              🟡 Moderate Risk
+                            {% else %}
+                              🔴 High Risk
+                            {% endif %}
+                          </small>
+
+                          <hr>
+                          <p><strong>📊 Projected Savings:</strong> ₹{{ suggestion.projected_savings }}</p>
+                          <p><strong>💹 Gain:</strong> ₹{{ suggestion.gain }}</p>
+                        </div>
+
+                        {% if suggestion == highlight %}<div class="badge bg-success">🏆 Top Performer</div>{% endif %}
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  
+
+  {% else %}
+    <div class="alert alert-secondary">No suitable investments found based on your inputs.</div>
+  {% endif %}
+
+  <a href="/" class="btn btn-secondary mt-4">🔙 Back</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function logUserAction(productData, actionType) {
+  fetch("/log-action", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      ...productData,
+      action: actionType
+    })
+  }).catch(err => {
+    console.error("Logging failed:", err);
+  });
+}
+  
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Apply saved theme on load
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme === "dark") {
+    document.documentElement.setAttribute("data-bs-theme", "dark");
+    document.body.classList.add("dark-mode");
+  }
+
+  const marketBtn = document.getElementById("toggleMarket");
+  const marketSection = document.getElementById("fullMarket");
+
+  if (marketBtn && marketSection) {
+
+    marketBtn.addEventListener("click", function () {
+
+      const isHidden = marketSection.style.display === "none";
+
+      if (isHidden) {
+
+        marketSection.style.display = "block";
+        marketBtn.textContent = "Hide Full Market";
+
+        marketSection.scrollIntoView({
+          behavior: "smooth"
+        });
+
+      } else {
+
+        marketSection.style.display = "none";
+        marketBtn.textContent = "View Full Market";
+
+      }
+    });
+  }
+
+  // ==============================
+  // Seren Compare — Selection State
+  // ==============================
+
+  const selectedProducts = new Set(
+    JSON.parse(localStorage.getItem("compareProducts") || "[]")
+  );
+  const productMap = new Map(); // id → full product data
+  const MAX_COMPARE = 3;
+
+  const compareBar = document.getElementById("compareBar");
+  const compareCount = document.getElementById("compareCount");
+  const compareBtn = document.getElementById("compareBtn");
+
+  if (!compareBar || !compareBtn || !compareCount) return;
+
+  // Utility: Update Compare Bar UI
+  function updateCompareBar() {
+    const count = selectedProducts.size;
+
+    if (count >= 2) {
+      compareBar.classList.add("visible");
+      compareCount.textContent = `Compare (${count})`;
+      compareBtn.disabled = false;
+    } else {
+      compareBar.classList.remove("visible");
+      compareBtn.disabled = true;
+    }
+
+    // Accessibility safety layer ✅
+    compareBtn.setAttribute(
+      "aria-disabled",
+      compareBtn.disabled.toString()
+    );
+  }
+ 
+  window.syncToggles = function () {
+    document.querySelectorAll(".compare-toggle").forEach(toggle => {
+    const id = toggle.dataset.productId;
+    toggle.checked = selectedProducts.has(id);
+
+      const card = toggle.closest(".suggestion-card, .top-pick-card");
+      if (card) {
+        card.classList.toggle("selected", toggle.checked);
+      }
+    });
+  }
+
+  // Utility: Show subtle toast (non-blocking)
+  function showToast(message) {
+    const toast = document.createElement("div");
+    toast.className = "seren-toast";
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add("show"), 10);
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 300);
+    }, 2000);
+  }
+
+  document.querySelectorAll(".compare-toggle").forEach(toggle => {
+    toggle.addEventListener("change", function () {
+      const productId = this.dataset.productId;
+
+      const productData = {
+        name: this.dataset.name || "Unknown",
+        category: this.dataset.category || "Unknown",
+        returns: parseFloat(this.dataset.returns || 0),
+        risk: parseFloat(this.dataset.risk || 5)
+      };
+  
+      if (this.checked) {
+
+        if (selectedProducts.size >= MAX_COMPARE) {
+          this.checked = false;
+          showToast("You can compare up to 3 products only");
+          setTimeout(syncToggles, 0);
+          return;
+        }
+
+        selectedProducts.add(productId);
+
+        logUserAction(productData, "compare");
+
+      } else {        
+        selectedProducts.delete(productId);
+        productMap.delete(productId);
+      }
+
+      localStorage.setItem(
+        "compareProducts",
+        JSON.stringify([...selectedProducts])
+      );
+
+      updateCompareBar();
+      syncToggles();
+    });
+  });
+
+  function generatePortfolio(products) {
+
+    const userRisk = "{{ request.form.get('risk_appetite', 'medium') }}".toLowerCase();
+
+    // --- Scoring ---
+    const scored = products.map(p => {
+
+      const returns = p.returns || 0;
+      const safety = p.capital_safety || 0;
+      const liquidity = p.liquidity_score || 0;
+      const risk = p.display_risk || 5;
+
+      let riskPenalty = 0;
+
+      if (userRisk === "low") {
+        riskPenalty = risk * 2;
+      } else if (userRisk === "medium") {
+        riskPenalty = risk * 1.2;
+      } else {
+        riskPenalty = risk * 0.6;
+      }
+
+      const score =
+        (returns * 2.5) +
+        (safety * 0.4) +
+        (liquidity * 0.3) -
+        riskPenalty;
+
+      return { ...p, score };
+    });
+
+   // --- Normalize ---
+    const totalScore = scored.reduce((sum, p) => sum + p.score, 0);
+
+    let allocations = scored.map(p => ({
+      ...p,
+      weight: totalScore > 0 ? p.score / totalScore : 1 / scored.length
+    }));
+
+    // --- Apply Constraints ---
+    allocations = allocations.map(p => ({
+      ...p,
+      weight: Math.max(0.2, Math.min(0.6, p.weight))
+    }));
+
+    // Re-normalize after constraints
+    const totalWeight = allocations.reduce((sum, p) => sum + p.weight, 0);
+
+    allocations = allocations.map(p => ({
+      ...p,
+      weight: p.weight / totalWeight
+    }));
+
+    renderPortfolio(allocations);
+  }
+
+  function renderComparison(products) {
+
+    function getWinners(key, higherIsBetter = true, threshold = 0.05) {
+      const values = products.map(p => p[key] ?? 0);
+
+      const best = higherIsBetter
+        ? Math.max(...values)
+        : Math.min(...values);
+
+      return values.map(v => {
+        if (best === 0) return false;
+
+        const diff = Math.abs(v - best) / (best || 1);
+
+        // Only highlight if meaningfully different
+        return diff <= threshold;
+      });
+    }
+
+    const header = document.getElementById("compareHeader");
+    const body = document.getElementById("compareBody");
+
+    header.innerHTML = "<th>Metric</th>";
+    body.innerHTML = "";
+
+    // Add product names
+    products.forEach(p => {
+      header.innerHTML += `<th>${p.name}</th>`;
+   });
+
+   // Helper to create row
+    function row(label, key, formatter = (v) => v, higherIsBetter = true) {
+      
+      const winners = getWinners(key, higherIsBetter);
+      let html = `<tr><td><strong>${label}</strong></td>`;
+      
+        products.forEach((p, i) => {
+
+        const isWinner = winners[i];
+
+        html += `
+          <td class="${isWinner ? 'winner-cell' : ''}">
+            ${formatter(p[key])}
+            ${isWinner ? '<div class="winner-badge">Best</div>' : ''}
+          </td>
+        `;
+      });
+
+      html += "</tr>";
+      return html;
+   }
+
+    // Rows
+    body.innerHTML += row("Returns", "returns", v => v + "%", true);
+    body.innerHTML += row("Risk Score", "display_risk", v => v + "/10", false);
+    body.innerHTML += row("Capital Safety", "capital_safety", v => v, true);
+    body.innerHTML += row("Liquidity", "liquidity_score", v => v, true);
+    body.innerHTML += row("Lock-in", "tenure", v => v, false);
+    body.innerHTML += row("Min Investment", "min_investment", v => "₹" + v, false);
+    body.innerHTML += row("Projected Savings", "projected_savings", v => "₹" + v, true);
+    body.innerHTML += row("Gain", "gain", v => "₹" + v, true);
+
+    generatePortfolio(products);
+
+  }
+
+  function renderPortfolio(allocations) {
+
+    const container = document.getElementById("portfolioContent");
+
+    let html = `<div class="row">`;
+
+    allocations.forEach(p => {
+
+      const percent = Math.round(p.weight * 100);
+
+      html += `
+        <div class="col-md-4 mb-3">
+          <div class="card p-2">
+
+           <strong>${p.name}</strong>
+
+            <div class="mt-2">
+              <div class="progress" style="height: 6px;">
+                <div class="progress-bar" style="width: ${percent}%"></div>
+              </div>
+            </div>
+
+            <div class="mt-1 small text-muted">
+              ${percent}% allocation
+            </div>
+
+          </div>
+        </div>
+    ` ;
+    });
+
+    html += `</div>`;
+
+    container.innerHTML = html;
+  }
+
+  compareBtn.addEventListener("click", () => {
+
+    const selected = [];
+
+    selectedProducts.forEach(id => {
+      const card = document.querySelector(`[data-product-id="${id}"]`)?.closest(".suggestion-card, .top-pick-card");
+      if (!card) return;
+
+      const productData = {
+        name: card.dataset.name,
+        category: card.dataset.category,
+        returns: parseFloat(card.dataset.returns || 0),
+        display_risk: parseFloat(card.dataset.risk || 5),
+        capital_safety: parseFloat(card.dataset.safety || 50),
+        liquidity_score: parseFloat(card.dataset.liquidity || 50),
+        tenure: card.dataset.tenure || "N/A",
+        min_investment: parseFloat(card.dataset.min || 0),
+        projected_savings: parseFloat(card.dataset.projected || 0),
+        gain: parseFloat(card.dataset.gain || 0)
+      };
+
+      selected.push(productData);
+
+      logUserAction(productData, "compare_confirmed");
+    });
+
+    if (selected.length < 2) {
+      showToast("Select at least 2 products to compare");
+      return;
+    }
+
+    // 👉 Render comparison
+    renderComparison(selected);
+
+    // 👉 Open modal
+    const modal = new bootstrap.Modal(document.getElementById("compareModal"));
+    modal.show();
+
+    localStorage.removeItem("compareProducts");
+    selectedProducts.clear();
+  });
+
+  // ==============================
+  // View Details Tracking
+  // ==============================
+  document.querySelectorAll(".view-details-btn").forEach(btn => {
+    btn.addEventListener("click", function () {
+
+      const card = this.closest(".suggestion-card, .top-pick-card");
+      if (!card) return;
+
+      const toggle = card.querySelector(".compare-toggle");
+      if (!toggle) return;
+
+      const productData = {
+        name: toggle.dataset.name,
+        category: toggle.dataset.category,
+        returns: parseFloat(toggle.dataset.returns),
+        risk: parseFloat(toggle.dataset.risk)
+      };
+
+      logUserAction(productData, "view");
+   });
+  });
+
+  // ==============================
+  // Theme Toggle (Clean)
+  // ==============================
+  
+  window.toggleTheme = function () {
+    const html = document.documentElement;
+    const body = document.body;
+    const isDark = html.getAttribute("data-bs-theme") === "dark";
+
+    const newTheme = isDark ? "light" : "dark";
+
+    html.setAttribute("data-bs-theme", newTheme);
+    body.classList.toggle("dark-mode", newTheme === "dark");
+    document.body.classList.toggle("dark-mode", newTheme === "dark");
+
+    localStorage.setItem("theme", newTheme);
+  };
+
+});
+
+  document.getElementById("sortSelect").addEventListener("change", function () {
+    const sortBy = this.value;
+    ["FD", "RD", "Bond", "Fund"].forEach(group => {
+      const container = document.getElementById("group-container-" + group);
+      if (!container) return;
+      const cards = Array.from(container.querySelectorAll(".suggestion-card"));
+
+      cards.sort((a, b) => {
+        if (sortBy === "name") return a.dataset.name.localeCompare(b.dataset.name);
+        return parseFloat(b.dataset[sortBy]) - parseFloat(a.dataset[sortBy]);
+      });
+
+      cards.forEach(card => container.appendChild(card));
+      syncToggles();
+    });
+  });
+
+  document.querySelectorAll(".filter-check").forEach(checkbox => {
+    checkbox.addEventListener("change", () => {
+      document.querySelectorAll(".section-wrapper").forEach(section => {
+        const group = section.getAttribute("data-group");
+        const isChecked = document.querySelector(`.filter-check[value="${group}"]`).checked;
+        section.style.display = isChecked ? "block" : "none";
+      });
+      syncToggles();
+    });
+  });
+
+</script>
+
+<!-- ============================= -->
+<!-- 📊 Comparison Modal -->
+<!-- ============================= -->
+
+<div class="modal fade" id="compareModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">📊 Compare Products</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle text-center">
+            <thead>
+              <tr id="compareHeader">
+                <th>Metric</th>
+              </tr>
+            </thead>
+
+            <tbody id="compareBody"></tbody>
+          </table>
+
+          <hr>
+
+          <div id="portfolioSuggestion" class="mt-3">
+            <h6>🧠 Seren Portfolio Suggestion</h6>
+            <div id="portfolioContent"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Floating Compare Bar -->
+<div id="compareBar" class="compare-bar" aria-live="polite">
+  <div class="compare-bar-content">
+    <span id="compareCount">Compare (0)</span>
+    <button
+      id="compareBtn"
+      class="btn btn-sm btn-primary"
+      disabled
+      aria-disabled="true"
+    >
+      Compare Now
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

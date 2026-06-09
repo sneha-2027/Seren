@@ -1,0 +1,274 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--- Micro-Goal Investment Plan for: trip ---
+
+Total Goal Amount: ₹10000
+Time Horizon: 7 months
+Monthly Investable: ₹1500
+Required Monthly Investment: ₹1429
+Projected total savings without interest: ₹10500
+
+Suggested Products Based on 'Low' Risk Appetite:
+
+- Post Office RD:
+   • Post Office Recurring Deposit (PORD)
+     - What it is: Post Office RD
+     - Returns: 6.7% p.a.
+     - Tenure: 5 years
+     - Minimum Investment: ₹100
+     - Documents Needed: Aadhaar, PAN
+     - How to Invest: Post Office
+     - Why Safe: Govt of India backed
+     - Projected Savings in 7 months: ₹10737.14
+     - Approx. Gain over raw saving: ₹237.14
+
+- Top Public Sector Bank RDs:
+   • SBI Recurring Deposit
+     - What it is: Top Public Sector Bank RDs
+     - Returns: 6.5% p.a.
+     - Tenure: 6 months – 10 years
+     - Minimum Investment: ₹100
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: SBI Branch or NetBanking
+     - Why Safe: Backed by largest PSU bank
+     - Projected Savings in 7 months: ₹10729.98
+     - Approx. Gain over raw saving: ₹229.98
+   • BOB RD
+     - What it is: Top Public Sector Bank RDs
+     - Returns: 6.4% p.a.
+     - Tenure: 6 months – 10 years
+     - Minimum Investment: ₹100
+     - Documents Needed: ID, Address Proof
+     - How to Invest: BOB NetBanking
+     - Why Safe: Government backed
+     - Projected Savings in 7 months: ₹10726.41
+     - Approx. Gain over raw saving: ₹226.41
+   • PNB RD
+     - What it is: Top Public Sector Bank RDs
+     - Returns: 6.5% p.a.
+     - Tenure: 6 months – 10 years
+     - Minimum Investment: ₹100
+     - Documents Needed: KYC
+     - How to Invest: PNB Online
+     - Why Safe: Safe PSU bank
+     - Projected Savings in 7 months: ₹10729.98
+     - Approx. Gain over raw saving: ₹229.98
+   • Union Bank RD
+     - What it is: Top Public Sector Bank RDs
+     - Returns: 6.5% p.a.
+     - Tenure: 6 months – 10 years
+     - Minimum Investment: ₹100
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: Union Bank branch
+     - Why Safe: Reliable and safe
+     - Projected Savings in 7 months: ₹10729.98
+     - Approx. Gain over raw saving: ₹229.98
+
+- Top RBI or Government Bonds:
+   • Treasury Bills (T-Bills)
+     - What it is: Top RBI or Government Bonds
+     - Returns: 6.8% p.a.
+     - Tenure: 91/182/364 days
+     - Minimum Investment: ₹10,000
+     - Documents Needed: PAN, Demat
+     - How to Invest: RBI Retail Direct / NSE goBID
+     - Why Safe: Government backed
+     - Projected Savings in 7 months: ₹10740.72
+     - Approx. Gain over raw saving: ₹240.72
+   • RBI Floating Rate Savings Bonds (FRSB)
+     - What it is: Top RBI or Government Bonds
+     - Returns: 7.5% p.a.
+     - Tenure: 7 years
+     - Minimum Investment: ₹1000
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: Through PSU banks
+     - Why Safe: Fully government backed
+     - Projected Savings in 7 months: ₹10765.81
+     - Approx. Gain over raw saving: ₹265.81
+   • Government Securities (G-Secs)
+     - What it is: Top RBI or Government Bonds
+     - Returns: 7.0% p.a.
+     - Tenure: 2 to 40 years
+     - Minimum Investment: ₹10,000
+     - Documents Needed: Demat + PAN
+     - How to Invest: RBI or NSE
+     - Why Safe: Sovereign guarantee
+     - Projected Savings in 7 months: ₹10747.88
+     - Approx. Gain over raw saving: ₹247.88
+
+- Safe Corporate FDs (AAA-rated):
+   • HDFC Ltd FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.25% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹5000
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: Through HDFC portal
+     - Why Safe: AAA-rated NBFC
+     - Projected Savings in 7 months: ₹10756.84
+     - Approx. Gain over raw saving: ₹256.84
+   • Bajaj Finance FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.4% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹15000
+     - Documents Needed: KYC
+     - How to Invest: Bajaj Finserv
+     - Why Safe: High safety rating
+     - Projected Savings in 7 months: ₹10762.22
+     - Approx. Gain over raw saving: ₹262.22
+   • Mahindra Finance FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.2% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹5000
+     - Documents Needed: KYC
+     - How to Invest: Mahindra Finance portal
+     - Why Safe: Reputed NBFC
+     - Projected Savings in 7 months: ₹10755.05
+     - Approx. Gain over raw saving: ₹255.05
+   • LIC Housing Finance FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.1% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹20000
+     - Documents Needed: PAN
+     - How to Invest: LIC portal
+     - Why Safe: LIC backed
+     - Projected Savings in 7 months: ₹10751.46
+     - Approx. Gain over raw saving: ₹251.46
+   • ICICI Home Finance FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.15% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹10000
+     - Documents Needed: KYC
+     - How to Invest: ICICI Home Fin
+     - Why Safe: AAA rated
+     - Projected Savings in 7 months: ₹10753.25
+     - Approx. Gain over raw saving: ₹253.25
+   • PNB Housing Finance FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.1% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹10000
+     - Documents Needed: PAN
+     - How to Invest: PNB HF
+     - Why Safe: PSU-linked NBFC
+     - Projected Savings in 7 months: ₹10751.46
+     - Approx. Gain over raw saving: ₹251.46
+   • Sundaram Finance FD
+     - What it is: Safe Corporate FDs (AAA-rated)
+     - Returns: 7.2% p.a.
+     - Tenure: 1 to 5 years
+     - Minimum Investment: ₹10000
+     - Documents Needed: KYC
+     - How to Invest: Sundaram Fin
+     - Why Safe: Stable track record
+     - Projected Savings in 7 months: ₹10755.05
+     - Approx. Gain over raw saving: ₹255.05
+
+- Liquid Mutual Funds:
+   • ICICI Prudential Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.5% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹100
+     - Documents Needed: PAN, Aadhaar, KYC
+     - How to Invest: Through AMC website or broker
+     - Why Safe: Invests in short-term debt with high liquidity
+     - Projected Savings in 7 months: ₹10729.98
+     - Approx. Gain over raw saving: ₹229.98
+   • Nippon India Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.4% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹100
+     - Documents Needed: PAN, Aadhaar, KYC
+     - How to Invest: Nippon India portal / app
+     - Why Safe: AAA-rated instruments, regulated by SEBI
+     - Projected Savings in 7 months: ₹10726.41
+     - Approx. Gain over raw saving: ₹226.41
+   • Axis Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.35% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹500
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: Axis AMC site
+     - Why Safe: Invests in safe, liquid instruments
+     - Projected Savings in 7 months: ₹10724.62
+     - Approx. Gain over raw saving: ₹224.62
+   • HDFC Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.4% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹100
+     - Documents Needed: KYC, PAN
+     - How to Invest: HDFC AMC or app
+     - Why Safe: Backed by strong AMC, low risk instruments
+     - Projected Savings in 7 months: ₹10726.41
+     - Approx. Gain over raw saving: ₹226.41
+   • SBI Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.2% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹500
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: SBI Mutual Fund app
+     - Why Safe: High credit quality portfolio
+     - Projected Savings in 7 months: ₹10719.26
+     - Approx. Gain over raw saving: ₹219.26
+   • Aditya Birla Sun Life Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.3% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹100
+     - Documents Needed: KYC, PAN
+     - How to Invest: Birla AMC
+     - Why Safe: Low duration, high liquidity
+     - Projected Savings in 7 months: ₹10722.83
+     - Approx. Gain over raw saving: ₹222.83
+   • Kotak Liquid Fund
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.25% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹100
+     - Documents Needed: KYC
+     - How to Invest: Kotak AMC
+     - Why Safe: Stable short-term returns
+     - Projected Savings in 7 months: ₹10721.04
+     - Approx. Gain over raw saving: ₹221.04
+   • UTI Liquid Cash Plan
+     - What it is: Liquid Mutual Funds
+     - Returns: 6.2% p.a.
+     - Tenure: 1 day to 3 months
+     - Minimum Investment: ₹500
+     - Documents Needed: PAN, Aadhaar
+     - How to Invest: UTI site or broker
+     - Why Safe: Conservative investment policy
+     - Projected Savings in 7 months: ₹10719.26
+     - Approx. Gain over raw saving: ₹219.26
+
+✅ Recommendation generated. Adjust tenure or investment amount if needed.

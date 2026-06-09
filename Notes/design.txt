@@ -1,0 +1,30 @@
+Open the site in your browser: http://127.0.0.1:5000
+
+
+
+Introduce progress bar to show how close they are to reaching their goal with each option.
+
+
+
+(Optional, later) On the frontend – to give live feedback using JavaScript (we can add this later if you want)
+
+
+
+
+🎬 Animated Cards on Entry – Cards will fade/slide/flip into view for smoother appearance.                                ✅ result.html                       xxx
+
+⏳ Loading Spinner or Transition on Submit – Small spinner while suggestions are being generated.                     ✅ index.html
+
+🖱️ Micro-Animations for Hover/Click – Enhance button/accordion/card interactions.                                              both                                     xxx
+
+🏖️ Goal-Based Illustrations – Background or icons change based on selected goal (e.g., gadget, trip, course).         ✅ result.html
+
+📉 Illustrated Empty State – If no suggestions are found, show a themed illustration with text.                            ✅ result.html
+
+📊 Result Summary Infographic – Box above suggestions summarizing the savings, returns, and gain.                   ✅ result.html                      xxx
+
+💸 Live Money Counter – Animate the "Projected Savings" or "Gain" number increasing dynamically.                 ✅ result.html                        xxx
+
+🎨 Thematic Backgrounds – Apply thematic illustrations/textures per section or goal.                                             both
+     
+
